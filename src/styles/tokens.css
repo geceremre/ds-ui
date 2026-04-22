@@ -1,0 +1,146 @@
+/* ============================================================
+ * @emregecer/ds-ui — Dark SaaS Design Tokens
+ *
+ * Tüketici projesinde:
+ *   @tailwind base;
+ *   @tailwind components;
+ *   @tailwind utilities;
+ *   @import "@emregecer/ds-ui/tokens.css";
+ *
+ * VEYA Next.js App Router root layout:
+ *   import "@emregecer/ds-ui/tokens.css"
+ *
+ * Token prefix: --ds-*
+ * Tailwind namespace: ds.* (tailwind-preset ile otomatik)
+ * ============================================================ */
+
+@layer base {
+  :root {
+    /* ========== Surfaces ========== */
+    --ds-bg-main: #070B16;
+    --ds-bg-panel: #0D1324;
+    --ds-bg-card: #10182B;
+    --ds-bg-elevated: #131B30;
+
+    /* ========== Borders ========== */
+    --ds-border-soft: #1E2940;
+    --ds-border-strong: #2A3550;
+    --ds-border-grid: rgba(96, 115, 160, 0.18);
+
+    /* ========== Text ========== */
+    --ds-text-primary: #F4F7FB;
+    --ds-text-secondary: #A4AEC2;
+    --ds-text-muted: #7E889C;
+
+    /* ========== Accents ========== */
+    --ds-accent-cyan: #00BCFF;
+    --ds-accent-blue: #4F6FFF;
+    --ds-accent-violet: #7A6CFF;
+    --ds-accent-pink: #FF4FA3;
+    --ds-accent-success: #3DD68C;
+    --ds-accent-warning: #F5B544;
+
+    /* ========== Buttons ========== */
+    --ds-btn-fill: #586583;
+    --ds-btn-hover: #677598;
+
+    /* ========== Radius ========== */
+    --ds-radius-sm: 10px;
+    --ds-radius-md: 16px;
+    --ds-radius-lg: 22px;
+    --ds-radius-xl: 24px;
+    --ds-radius-pill: 999px;
+
+    /* ========== Spacing ========== */
+    --ds-section-y: 64px;
+    --ds-card-padding: 24px;
+    --ds-btn-px: 22px;
+    --ds-btn-py: 14px;
+
+    /* ========== Typography ========== */
+    --ds-hero-size: 48px;
+    --ds-hero-line: 56px;
+    --ds-hero-weight: 700;
+    --ds-label-size: 12px;
+    --ds-label-tracking: 0.22em;
+    --ds-body-size: 18px;
+    --ds-body-line: 1.7;
+    --ds-btn-size: 16px;
+    --ds-btn-weight: 600;
+
+    /* ========== Content Card ========== */
+    /* "Notched thumbnail" pattern için nested radius + padding sistemi.
+       card-inner = card-radius - card-padding (image radius). */
+    --ds-card-radius: 24px;
+    --ds-card-padding: 8px;
+    --ds-card-inner: 16px;
+    --ds-card-notch: 12px;
+  }
+}
+
+/* ============================================================
+ * DsContentCard — "notched thumbnail" utility sınıfları
+ * Ters radial mask tekniği; kategori etiketi thumbnail'in sol-üstüne
+ * oyulmuş gibi oturur. DsContentCardCategory buna bağlanır.
+ * ============================================================ */
+@layer components {
+  .ds-card-notch {
+    position: relative;
+    border-end-end-radius: var(--ds-card-notch);
+    background-color: var(--ds-bg-card);
+  }
+  .ds-card-notch::before,
+  .ds-card-notch::after {
+    content: "";
+    position: absolute;
+    block-size: var(--ds-card-notch);
+    inline-size: var(--ds-card-notch);
+    mask-image: radial-gradient(
+      circle at 100% 100%,
+      transparent var(--ds-card-notch),
+      black calc(var(--ds-card-notch) + 1px)
+    );
+    -webkit-mask-image: radial-gradient(
+      circle at 100% 100%,
+      transparent var(--ds-card-notch),
+      black calc(var(--ds-card-notch) + 1px)
+    );
+    background-color: inherit;
+  }
+  .ds-card-notch::before {
+    inset-block-start: 0;
+    inset-inline-start: 100%;
+  }
+  .ds-card-notch::after {
+    inset-block-start: 100%;
+    inset-inline-start: 0;
+  }
+
+  /* Thumbnail hover crossfade — iki görsel üst üste, hover'da ikinciye geçer */
+  .ds-card-thumb-swap {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--ds-card-inner);
+  }
+  .ds-card-thumb-swap > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 350ms cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  .ds-card-thumb-swap > img:nth-child(1) {
+    opacity: 1;
+    filter: saturate(0.6);
+  }
+  .ds-card-thumb-swap > img:nth-child(2) {
+    opacity: 0;
+  }
+  .ds-card-thumb-swap:hover > img:nth-child(1) {
+    opacity: 0;
+  }
+  .ds-card-thumb-swap:hover > img:nth-child(2) {
+    opacity: 1;
+  }
+}
