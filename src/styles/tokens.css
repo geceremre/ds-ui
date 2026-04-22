@@ -1,14 +1,14 @@
 /* ============================================================
- * @emregecer/ds-ui — Dark SaaS Design Tokens
+ * @emregecer/obsidian-theme — Dark SaaS Design Tokens
  *
  * Tüketici projesinde:
  *   @tailwind base;
  *   @tailwind components;
  *   @tailwind utilities;
- *   @import "@emregecer/ds-ui/tokens.css";
+ *   @import "@emregecer/obsidian-theme/tokens.css";
  *
  * VEYA Next.js App Router root layout:
- *   import "@emregecer/ds-ui/tokens.css"
+ *   import "@emregecer/obsidian-theme/tokens.css"
  *
  * Token prefix: --ds-*
  * Tailwind namespace: ds.* (tailwind-preset ile otomatik)

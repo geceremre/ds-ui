@@ -1,6 +1,8 @@
-# @emregecer/ds-ui
+# Obsidian Theme · `@emregecer/obsidian-theme`
 
 Dark SaaS design system — token-driven React component library built with **Tailwind CSS** + **Radix UI** + **class-variance-authority**.
+
+> Obsidian, volkanik camın derin siyahına gönderme: sade karanlık yüzeyler, ince kenarlıklar, içinden sızan canlı accent vurgular.
 
 19 component, 6 accent, nested radius system, RSC-safe (flat named exports).
 
@@ -12,10 +14,10 @@ Dark SaaS design system — token-driven React component library built with **Ta
 
 ```bash
 # GitHub'dan (önerilen, private veya public)
-pnpm add github:geceremre/ds-ui#v0.1.0
+pnpm add github:geceremre/obsidian-theme#v0.1.0
 
 # veya tag yerine branch
-pnpm add github:geceremre/ds-ui#main
+pnpm add github:geceremre/obsidian-theme#main
 ```
 
 Peer dependencies:
@@ -33,7 +35,7 @@ Next.js App Router:
 
 ```tsx
 // app/layout.tsx
-import "@emregecer/ds-ui/tokens.css"
+import "@emregecer/obsidian-theme/tokens.css"
 ```
 
 veya CSS-first:
@@ -44,20 +46,20 @@ veya CSS-first:
 @tailwind components;
 @tailwind utilities;
 
-@import "@emregecer/ds-ui/tokens.css";
+@import "@emregecer/obsidian-theme/tokens.css";
 ```
 
 ### 3. Tailwind preset ekle
 
 ```js
 // tailwind.config.js
-const dsPreset = require('@emregecer/ds-ui/tailwind-preset')
+const dsPreset = require('@emregecer/obsidian-theme/tailwind-preset')
 
 module.exports = {
   presets: [dsPreset],
   content: [
     './src/**/*.{js,ts,jsx,tsx,mdx}',
-    './node_modules/@emregecer/ds-ui/dist/**/*.{js,mjs}',
+    './node_modules/@emregecer/obsidian-theme/dist/**/*.{js,mjs}',
   ],
   theme: {
     extend: {}, // kendi extension'ların
@@ -78,7 +80,7 @@ import {
   DsContentCardHeader,
   DsContentCardTitle,
   DsContentCardPrice,
-} from "@emregecer/ds-ui"
+} from "@emregecer/obsidian-theme"
 
 export default function Page() {
   return (

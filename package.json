@@ -1,7 +1,7 @@
 {
-  "name": "@emregecer/ds-ui",
+  "name": "@emregecer/obsidian-theme",
   "version": "0.1.0",
-  "description": "Dark SaaS design system — token-driven React component library with Tailwind CSS + Radix UI",
+  "description": "Obsidian — dark SaaS theme & React component library. Token-driven, RSC-safe, built on Tailwind CSS + Radix UI.",
   "author": "Dr. Emre Gecer <info@emregecer.com>",
   "license": "MIT",
   "type": "module",
@@ -76,14 +76,15 @@
     "radix-ui",
     "dark-theme",
     "saas",
-    "component-library"
+    "component-library",
+    "obsidian"
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/geceremre/ds-ui.git"
+    "url": "https://github.com/geceremre/obsidian-theme.git"
   },
-  "homepage": "https://github.com/geceremre/ds-ui#readme",
+  "homepage": "https://github.com/geceremre/obsidian-theme#readme",
   "bugs": {
-    "url": "https://github.com/geceremre/ds-ui/issues"
+    "url": "https://github.com/geceremre/obsidian-theme/issues"
   }
 }

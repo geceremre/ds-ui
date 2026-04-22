@@ -1,5 +1,5 @@
 /**
- * @emregecer/ds-ui — Dark SaaS design system
+ * @emregecer/obsidian-theme — Dark SaaS design system
  *
  * React component kütüphanesi. Token-driven; globals.css'e `tokens.css`'i
  * import etmen + tailwind.config.js'e `tailwind-preset`'i eklemen yeterli.

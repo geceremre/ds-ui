@@ -3,13 +3,13 @@ import type { Config } from "tailwindcss"
 /**
  * Tailwind preset — tüketici projenin tailwind.config.js'inde:
  *
- *   const preset = require('@emregecer/ds-ui/tailwind-preset')
+ *   const preset = require('@emregecer/obsidian-theme/tailwind-preset')
  *   module.exports = {
  *     presets: [preset],
  *     content: [...],  // kendi content glob'unu da ekle
  *   }
  *
- * NOT: content glob'una `node_modules/@emregecer/ds-ui/dist/**` eklemen
+ * NOT: content glob'una `node_modules/@emregecer/obsidian-theme/dist/**` eklemen
  * gerekebilir — ama tsup bundle'ı class name'leri string olarak tutar,
  * çoğu durumda yalnızca kendi src'ini scan etmek yeterli.
  */
